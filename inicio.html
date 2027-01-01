@@ -25,6 +25,24 @@
 </nav>
 
 <div class="container text-center mt-4 mt-md-5">
+    <!-- BANNER TEMPORAL WRAP 2026 -->
+    <div id="banner-wrap-2026" class="d-none mb-4 mx-auto" style="max-width: 720px;">
+        <div class="p-3 p-md-4 rounded-4 shadow d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-start"
+             style="background: linear-gradient(135deg, #2a1420 0%, #1c1c1e 65%, #262211 100%); border: 1px solid rgba(255, 211, 42, 0.5);">
+            <div>
+                <span class="badge rounded-pill mb-1" style="background-color: rgba(244, 63, 94, 0.25); color: #f43f5e; border: 1px solid rgba(244, 63, 94, 0.5); font-size: 0.7rem;">
+                    DISPONIBLE POR TIEMPO LIMITADO
+                </span>
+                <h5 class="text-light fw-bold mb-1">Tu Wrap 2026 ya está disponible</h5>
+                <p class="text-muted small mb-0">Descubre tus minutos totales, tu clásico del año y tus cromos Top 1.</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <a href="wrap.html" class="btn fw-bold text-dark px-4" style="background-color: #ffd32a; border: none; border-radius: 10px;">
+                    Ver mi Wrap →
+                </a>
+            </div>
+        </div>
+    </div>
     <div class="mb-4 mb-md-5 text-center">
         <h3 class="text-muted fw-bold mb-1" style="letter-spacing: 1px; text-transform: uppercase; font-size: 1.1rem;">
             🎙️ Hola hola, bienvenidos a
@@ -170,9 +188,20 @@
         window.location.href = 'index.html';
     }
 
+    function mostrarBannerWrapSiToca() {
+        const hoy = new Date();
+        const inicioPromo = new Date('2027-01-01T00:00:00');
+        const finPromo = new Date('2027-01-31T23:59:59');
+        const banner = document.getElementById('banner-wrap-2026');
+        if (banner && hoy >= inicioPromo && hoy <= finPromo) {
+            banner.classList.remove('d-none');
+        }
+    }
+
     let buscadorFavorito;
 
     document.addEventListener("DOMContentLoaded", function() {
+        mostrarBannerWrapSiToca();
         cargarTermometro();
         cargarEquiposParaModal();
     });

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataGrada — Wrap 2026</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="referrer" content="no-referrer">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="config.js"></script>
+    <style>
+        :root {
+            --dg-card: #1e1e1e;
+            --dg-accent: #f43f5e;
+            --dg-gold: #ffd32a;
+        }
+
+        .stat-card {
+            background: var(--dg-card);
+            border: 1px solid #333;
+            border-radius: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--dg-accent);
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dg-gold);
+            line-height: 1.1;
+        }
+
+        /* Cromo Top 1 (base reutilizable para futuras colecciones) */
+        .cromo-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            padding: 1.75rem 1.25rem;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid rgba(255, 211, 42, 0.55);
+            background: linear-gradient(145deg, #262626 0%, #141418 65%, #2a1822 100%);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 25px rgba(244, 63, 94, 0.14);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .cromo-card:hover {
+            transform: translateY(-5px) scale(1.015);
+            box-shadow: 0 18px 40px rgba(244, 63, 94, 0.28), inset 0 0 30px rgba(255, 211, 42, 0.18);
+        }
+        .cromo-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.18;
+            filter: blur(10px) saturate(1.4);
+            transform: scale(1.15);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .cromo-shine {
+            position: absolute;
+            inset: -50%;
+            background: linear-gradient(
+                115deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.08) 50%,
+                transparent 60%
+            );
+            transform: rotate(15deg);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .cromo-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        .cromo-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(244, 63, 94, 0.2);
+            color: var(--dg-accent);
+            border: 1px solid rgba(244, 63, 94, 0.45);
+            margin-bottom: 0.75rem;
+        }
+        .cromo-escudo {
+            width: 78px;
+            height: 78px;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+        }
+
+        /* Lista Top 2–5 */
+        .top-list-card {
+            background: var(--dg-card);
+            border: 1px solid #333;
+            border-radius: 14px;
+            height: 100%;
+        }
+        .top-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.65rem 0.25rem;
+            border-bottom: 1px solid #2b2b2f;
+        }
+        .top-item:last-child {
+            border-bottom: none;
+        }
+        .top-rank {
+            width: 24px;
+            font-weight: 700;
+            color: #9ca3af;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .escudo-mini {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="inicio.html">
+            <img src="logo.png" alt="DataGrada" style="height: 38px; width: auto; object-fit: contain;">
+            <span class="fw-bold">DataGrada</span>
+        </a>
+        <div class="d-flex align-items-center gap-2 ms-auto">
+            <a href="inicio.html" class="btn btn-outline-light btn-sm">← Volver al inicio</a>
+            <button onclick="cerrarSesion()" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-2 py-md-4 mb-5">
+    <div class="text-center mb-4">
+        <span class="cromo-badge mb-2">Resumen Anual</span>
+        <h1 class="fw-bold display-6 mb-1 text-light">Tu Wrap <span id="anio-titulo" style="color: var(--dg-gold);">2026</span></h1>
+        <p class="text-muted mb-0">Así has vivido el fútbol este año en DataGrada</p>
+    </div>
+
+    <div class="d-flex justify-content-center mb-4">
+        <select id="select-anio" class="form-select form-select-sm bg-dark text-light border-secondary w-auto">
+            <option value="2026" selected>Año 2026</option>
+        </select>
+    </div>
+
+    <div id="estado-carga" class="text-center py-5 text-muted">
+        <div class="spinner-border text-danger mb-3" role="status"></div>
+        <p>Calculando tus cromos y estadísticas...</p>
+    </div>
+
+    <div id="estado-vacio" class="text-center py-5 d-none">
+        <h4 class="text-light">No tienes partidos registrados en este año</h4>
+        <p class="text-muted">Añade algún partido en <a href="partidonuevo.html" class="text-warning">Añadir Partido</a> para generar tu Wrap.</p>
+    </div>
+
+    <div id="wrap-contenido" class="d-none">
+        <!-- 1. Bloque de resumen rápido -->
+        <div class="row g-3 mb-5">
+            <div class="col-6 col-md-4 col-lg">
+                <div class="stat-card p-3 text-center h-100">
+                    <div class="stat-value" id="stat-partidos">0</div>
+                    <div class="text-muted small mt-1">Partidos totales</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+                <div class="stat-card p-3 text-center h-100">
+                    <div class="stat-value" id="stat-minutos">0</div>
+                    <div class="text-muted small mt-1">Minutos totales</div>
+                    <div class="text-muted" id="stat-horas" style="font-size: 0.72rem;"></div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg">
+                <div class="stat-card p-3 text-center h-100">
+                    <div class="stat-value" id="stat-goles">0</div>
+                    <div class="text-muted small mt-1">Goles totales</div>
+                    <div class="text-muted" id="stat-media-goles" style="font-size: 0.72rem;"></div>
+                </div>
+            </div>
+            <div class="col-6 col-md-6 col-lg">
+                <div class="stat-card p-3 text-center h-100">
+                    <div class="stat-value" id="stat-competiciones">0</div>
+                    <div class="text-muted small mt-1">Competiciones</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg">
+                <div class="stat-card p-3 text-center h-100">
+                    <div class="stat-value" id="stat-equipos">0</div>
+                    <div class="text-muted small mt-1">Equipos vistos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Secciones Top 5 + Cromo Top 1 -->
+        <div id="wrap-secciones" class="d-flex flex-column gap-4"></div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    if (!esTokenValido()) throw new Error("Sesión inválida, deteniendo ejecución");
+    const token = localStorage.getItem('token');
+
+    const NOMBRES_MESES = [
+        'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    // Diccionario opcional para fondos icónicos VIP de 2026
+    const FONDOS_CROMOS_VIP = {
+        // "Manchester City": "assets/cromos/city-2026.jpg",
+    };
+
+    let todosLosPartidos = [];
+
+    function cerrarSesion() {
+        localStorage.removeItem('token');
+        window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        cargarPartidos();
+    });
+
+    function cargarPartidos() {
+        fetch(`${API_BASE_URL}/api/partidos`, {
+            headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }
+        })
+        .then(res => {
+            if (res.status === 401 || res.status === 403) {
+                cerrarSesion();
+                return null;
+            }
+            if (!res.ok) throw new Error('Error al obtener partidos');
+            return res.json();
+        })
+        .then(partidos => {
+            if (!partidos) return;
+            todosLosPartidos = partidos;
+            rellenarSelectorAnios();
+            renderizarWrap('2026');
+        })
+        .catch(err => {
+            console.error(err);
+            document.getElementById('estado-carga').innerHTML = `
+                <p class="text-danger">No se pudieron cargar tus partidos. Inténtalo de nuevo en unos segundos.</p>
+            `;
+        });
+    }
+
+    function rellenarSelectorAnios() {
+        const select = document.getElementById('select-anio');
+        const anios = [...new Set(todosLosPartidos.map(p => (p.fecha || '').substring(0, 4)).filter(Boolean))].sort().reverse();
+        if (!anios.includes('2026')) anios.unshift('2026');
+
+        select.innerHTML = anios.map(a => `<option value="${a}" ${a === '2026' ? 'selected' : ''}>Año ${a}</option>`).join('');
+        select.onchange = () => renderizarWrap(select.value);
+    }
+
+    function renderizarWrap(anio) {
+        document.getElementById('anio-titulo').textContent = anio;
+        document.getElementById('estado-carga').classList.add('d-none');
+
+        const partidos = todosLosPartidos.filter(p => (p.fecha || '').startsWith(anio));
+
+        if (partidos.length === 0) {
+            document.getElementById('wrap-contenido').classList.add('d-none');
+            document.getElementById('estado-vacio').classList.remove('d-none');
+            return;
+        }
+
+        document.getElementById('estado-vacio').classList.add('d-none');
+        document.getElementById('wrap-contenido').classList.remove('d-none');
+
+        let totalMinutos = 0;
+        let totalGoles = 0;
+
+        const mapaEquipos = new Map();
+        const mapaCompeticiones = new Map();
+        const mapaMeses = new Map();
+        const mapaClasicos = new Map();
+
+        partidos.forEach(p => {
+            totalMinutos += p.huboProrroga ? 120 : 90;
+
+            const gLocal = Number(p.golesLocal) || 0;
+            const gVisit = Number(p.golesVisitante) || 0;
+            totalGoles += (gLocal + gVisit);
+
+            [p.equipoLocal, p.equipoVisitante].forEach(eq => {
+                if (!eq) return;
+                const id = eq.idEquipos;
+                if (!mapaEquipos.has(id)) {
+                    mapaEquipos.set(id, { nombre: eq.nombre, escudo: eq.urlEscudo || '', count: 0 });
+                }
+                mapaEquipos.get(id).count++;
+            });
+
+            if (p.competicion) {
+                const idC = p.competicion.idCompeticion;
+                if (!mapaCompeticiones.has(idC)) {
+                    mapaCompeticiones.set(idC, { nombre: p.competicion.nombre, count: 0 });
+                }
+                mapaCompeticiones.get(idC).count++;
+            }
+
+            if (p.fecha && p.fecha.length >= 7) {
+                const mesIdx = parseInt(p.fecha.substring(5, 7), 10) - 1;
+                if (mesIdx >= 0 && mesIdx < 12) {
+                    const key = NOMBRES_MESES[mesIdx];
+                    mapaMeses.set(key, (mapaMeses.get(key) || 0) + 1);
+                }
+            }
+
+            if (p.equipoLocal && p.equipoVisitante) {
+                const idA = p.equipoLocal.idEquipos;
+                const idB = p.equipoVisitante.idEquipos;
+                const clave = `${Math.min(idA, idB)}-${Math.max(idA, idB)}`;
+                if (!mapaClasicos.has(clave)) {
+                    const primero = idA < idB ? p.equipoLocal : p.equipoVisitante;
+                    const segundo = idA < idB ? p.equipoVisitante : p.equipoLocal;
+                    mapaClasicos.set(clave, { eq1: primero, eq2: segundo, count: 0 });
+                }
+                mapaClasicos.get(clave).count++;
+            }
+        });
+
+        const totalPartidos = partidos.length;
+        const horas = (totalMinutos / 60).toFixed(1);
+        const dias = (totalMinutos / 1440).toFixed(1);
+        const mediaGoles = (totalGoles / totalPartidos).toFixed(2);
+
+        document.getElementById('stat-partidos').textContent = totalPartidos;
+        document.getElementById('stat-minutos').textContent = totalMinutos.toLocaleString('es-ES');
+        document.getElementById('stat-horas').textContent = `≈ ${horas} h (${dias} días)`;
+        document.getElementById('stat-goles').textContent = totalGoles;
+        document.getElementById('stat-media-goles').textContent = `${mediaGoles} goles / partido`;
+        document.getElementById('stat-competiciones').textContent = mapaCompeticiones.size;
+        document.getElementById('stat-equipos').textContent = mapaEquipos.size;
+
+        const topEquipos = [...mapaEquipos.values()].sort((a, b) => b.count - a.count).slice(0, 5);
+        const topCompeticiones = [...mapaCompeticiones.values()].sort((a, b) => b.count - a.count).slice(0, 5);
+        const topGoles = [...partidos]
+            .sort((a, b) => (b.golesLocal + b.golesVisitante) - (a.golesLocal + a.golesVisitante) || (b.fecha || '').localeCompare(a.fecha || ''))
+            .slice(0, 5);
+        const topPalizas = [...partidos]
+            .sort((a, b) => Math.abs(b.golesLocal - b.golesVisitante) - Math.abs(a.golesLocal - a.golesVisitante) || (b.fecha || '').localeCompare(a.fecha || ''))
+            .slice(0, 5);
+        const topMeses = [...mapaMeses.entries()].map(([nombre, count]) => ({ nombre, count })).sort((a, b) => b.count - a.count).slice(0, 5);
+        const topClasicos = [...mapaClasicos.values()].sort((a, b) => b.count - a.count).slice(0, 5);
+
+        document.getElementById('wrap-secciones').innerHTML = [
+            construirSeccionEquipo(topEquipos),
+            construirSeccionCompeticion(topCompeticiones),
+            construirSeccionPartido(topGoles, 'Partido con más goles', p => `${p.golesLocal + p.golesVisitante} goles`),
+            construirSeccionPartido(topPalizas, 'Mayor paliza', p => `Dif. +${Math.abs(p.golesLocal - p.golesVisitante)}`),
+            construirSeccionMeses(topMeses),
+            construirSeccionClasicos(topClasicos)
+        ].join('');
+    }
+
+    function crearBloqueSeccion(cromoHtml, tituloLista, listaHtml) {
+        return `
+            <div class="row g-3 align-items-stretch">
+                <div class="col-12 col-lg-5">${cromoHtml}</div>
+                <div class="col-12 col-lg-7">
+                    <div class="top-list-card p-3">
+                        <h6 class="text-uppercase text-muted fw-bold mb-2" style="font-size: 0.78rem; letter-spacing: 0.8px;">${tituloLista}</h6>
+                        ${listaHtml || '<p class="text-muted small mb-0">Sin suficientes datos para el resto del Top.</p>'}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function construirSeccionEquipo(top) {
+        const primero = top[0];
+        const fondoVip = FONDOS_CROMOS_VIP[primero.nombre] || primero.escudo || '';
+        const cromo = `
+            <div class="cromo-card h-100">
+                ${fondoVip ? `<img src="${fondoVip}" class="cromo-bg-img" alt="">` : ''}
+                <div class="cromo-shine"></div>
+                <div class="cromo-content">
+                    <span class="cromo-badge">Top 1 · Equipo más visto</span>
+                    ${primero.escudo ? `<div class="mb-2"><img src="${primero.escudo}" class="cromo-escudo" alt="${primero.nombre}"></div>` : ''}
+                    <h3 class="fw-bold text-light mb-1">${primero.nombre}</h3>
+                    <p class="text-warning fw-semibold mb-0">${primero.count} partidos</p>
+                </div>
+            </div>
+        `;
+        const lista = top.slice(1).map((eq, i) => `
+            <div class="top-item">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                    <span class="top-rank">#${i + 2}</span>
+                    ${eq.escudo ? `<img src="${eq.escudo}" class="escudo-mini" alt="">` : ''}
+                    <span class="text-light text-truncate">${eq.nombre}</span>
+                </div>
+                <span class="text-warning fw-semibold flex-shrink-0">${eq.count}</span>
+            </div>
+        `).join('');
+        return crearBloqueSeccion(cromo, 'Resto del Top 5 · Equipos', lista);
+    }
+
+    function construirSeccionCompeticion(top) {
+        const primero = top[0];
+        const cromo = `
+            <div class="cromo-card h-100">
+                <div class="cromo-shine"></div>
+                <div class="cromo-content">
+                    <span class="cromo-badge">Top 1 · Competición más vista</span>
+                    <h3 class="fw-bold text-light mb-1">${primero.nombre}</h3>
+                    <p class="text-warning fw-semibold mb-0">${primero.count} partidos</p>
+                </div>
+            </div>
+        `;
+        const lista = top.slice(1).map((c, i) => `
+            <div class="top-item">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="top-rank">#${i + 2}</span>
+                    <span class="text-light">${c.nombre}</span>
+                </div>
+                <span class="text-warning fw-semibold">${c.count}</span>
+            </div>
+        `).join('');
+        return crearBloqueSeccion(cromo, 'Resto del Top 5 · Competiciones', lista);
+    }
+
+    function construirSeccionPartido(top, titulo, etiquetaFn) {
+        const p = top[0];
+        const cromo = `
+            <div class="cromo-card h-100">
+                ${p.equipoLocal?.urlEscudo ? `<img src="${p.equipoLocal.urlEscudo}" class="cromo-bg-img" alt="">` : ''}
+                <div class="cromo-shine"></div>
+                <div class="cromo-content">
+                    <span class="cromo-badge">Top 1 · ${titulo}</span>
+                    <div class="d-flex align-items-center justify-content-center gap-3 my-2">
+                        <img src="${p.equipoLocal?.urlEscudo || ''}" class="cromo-escudo" style="width: 54px; height: 54px;" alt="">
+                        <span class="fs-2 fw-bold text-warning">${p.golesLocal} - ${p.golesVisitante}</span>
+                        <img src="${p.equipoVisitante?.urlEscudo || ''}" class="cromo-escudo" style="width: 54px; height: 54px;" alt="">
+                    </div>
+                    <div class="fw-bold text-light">${p.equipoLocal?.nombre} vs ${p.equipoVisitante?.nombre}</div>
+                    <div class="text-muted small">${p.competicion?.nombre || ''} · ${p.fecha || ''}</div>
+                    <div class="text-warning fw-semibold mt-1">${etiquetaFn(p)}</div>
+                </div>
+            </div>
+        `;
+        const lista = top.slice(1).map((m, i) => `
+            <div class="top-item">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                    <span class="top-rank">#${i + 2}</span>
+                    <span class="text-light text-truncate">${m.equipoLocal?.nombre} <strong class="text-warning">${m.golesLocal}-${m.golesVisitante}</strong> ${m.equipoVisitante?.nombre}</span>
+                </div>
+                <span class="text-muted small flex-shrink-0">${etiquetaFn(m)}</span>
+            </div>
+        `).join('');
+        return crearBloqueSeccion(cromo, `Resto del Top 5 · ${titulo}`, lista);
+    }
+
+    function construirSeccionMeses(top) {
+        const primero = top[0];
+        const cromo = `
+            <div class="cromo-card h-100">
+                <div class="cromo-shine"></div>
+                <div class="cromo-content">
+                    <span class="cromo-badge">Top 1 · Mes más futbolero</span>
+                    <h3 class="fw-bold text-light mb-1">${primero.nombre}</h3>
+                    <p class="text-warning fw-semibold mb-0">${primero.count} partidos vistos</p>
+                </div>
+            </div>
+        `;
+        const lista = top.slice(1).map((m, i) => `
+            <div class="top-item">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="top-rank">#${i + 2}</span>
+                    <span class="text-light">${m.nombre}</span>
+                </div>
+                <span class="text-warning fw-semibold">${m.count}</span>
+            </div>
+        `).join('');
+        return crearBloqueSeccion(cromo, 'Resto del Top 5 · Meses', lista);
+    }
+
+    function construirSeccionClasicos(top) {
+        const primero = top[0];
+        const cromo = `
+            <div class="cromo-card h-100">
+                <div class="cromo-shine"></div>
+                <div class="cromo-content">
+                    <span class="cromo-badge">Top 1 · Tu Clásico 2026</span>
+                    <div class="d-flex align-items-center justify-content-center gap-3 my-2">
+                        <img src="${primero.eq1.urlEscudo || ''}" class="cromo-escudo" style="width: 58px; height: 58px;" alt="">
+                        <span class="text-muted fw-bold">VS</span>
+                        <img src="${primero.eq2.urlEscudo || ''}" class="cromo-escudo" style="width: 58px; height: 58px;" alt="">
+                    </div>
+                    <div class="fw-bold text-light">${primero.eq1.nombre} vs ${primero.eq2.nombre}</div>
+                    <p class="text-warning fw-semibold mb-0 mt-1">${primero.count} veces visto</p>
+                </div>
+            </div>
+        `;
+        const lista = top.slice(1).map((c, i) => `
+            <div class="top-item">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                    <span class="top-rank">#${i + 2}</span>
+                    <span class="text-light text-truncate">${c.eq1.nombre} vs ${c.eq2.nombre}</span>
+                </div>
+                <span class="text-warning fw-semibold flex-shrink-0">${c.count}x</span>
+            </div>
+        `).join('');
+        return crearBloqueSeccion(cromo, 'Resto del Top 5 · Cruces repetidos', lista);
+    }
+</script>
+</body>
+</html>
