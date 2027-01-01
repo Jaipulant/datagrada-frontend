@@ -158,6 +158,27 @@
             object-fit: contain;
             flex-shrink: 0;
         }
+        /* Brillo holográfico automático solo en móviles / pantallas táctiles */
+        @media (hover: none) and (pointer: coarse) {
+            .cromo-holo {
+                opacity: 1;
+                background: linear-gradient(
+                    115deg,
+                    transparent 20%,
+                    rgba(255, 255, 255, 0.14) 38%,
+                    rgba(255, 211, 42, 0.16) 50%,
+                    rgba(244, 63, 94, 0.12) 62%,
+                    transparent 80%
+                );
+                background-size: 250% 250%;
+                animation: foilMovil 4.5s ease-in-out infinite;
+            }
+            @keyframes foilMovil {
+                0%   { background-position: 100% 0%; }
+                50%  { background-position: 0% 100%; }
+                100% { background-position: 100% 0%; }
+            }
+        }
     </style>
 </head>
 <body>
@@ -190,7 +211,7 @@
 
     <div id="estado-carga" class="text-center py-5 text-muted">
         <div class="spinner-border text-danger mb-3" role="status"></div>
-        <p>Calculando tus cromos y estadísticas...</p>
+        <p>Calculando tus estadísticas...</p>
     </div>
 
     <div id="estado-vacio" class="text-center py-5 d-none">
