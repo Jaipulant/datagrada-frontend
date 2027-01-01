@@ -350,6 +350,13 @@
             const escudoVisitante = partido.equipoVisitante.urlEscudo || 'https://via.placeholder.com/32';
             const textoJornada = isNaN(partido.jornada) ? partido.jornada : 'Jornada ' + partido.jornada;
 
+            const logoCompPc = partido.competicion.urlLogo
+            ? `<img src="${partido.competicion.urlLogo}" alt="" style="width: 20px; height: 20px; object-fit: contain;" class="me-1 align-text-bottom">`
+            : '';
+            const logoCompMovil = partido.competicion.urlLogo
+            ? `<img src="${partido.competicion.urlLogo}" alt="" style="width: 16px; height: 16px; object-fit: contain;" class="me-1 align-text-bottom">`
+            : '';
+
             // 1. GENERAR EL TEXTO DE DESEMPATE PARA PC
             let textoDesempatePc = '';
             if (partido.huboPenaltis && partido.golesPenaltisLocal !== null && partido.golesPenaltisVisitante !== null) {
@@ -369,7 +376,7 @@
             const filaPc = `
                 <tr>
                     <td class="align-middle text-center text-light">${partido.fecha}</td>
-                    <td class="align-middle text-center text-light">${partido.competicion.nombre} <br><small class="text-muted">${textoJornada}</small></td>
+                    <td class="align-middle text-center text-light">${logoCompPc}${partido.competicion.nombre} <br><small class="text-muted">${textoJornada}</small></td>
                     <td class="fw-bold text-end align-middle text-light">
                         ${partido.equipoLocal.nombre}
                         <img src="${escudoLocal}" alt="Local" class="ms-2" style="width: 35px; height: 35px; object-fit: contain;">
@@ -409,7 +416,7 @@
 
                     <div class="text-center mb-2 pe-4 header-movil-partido">
                         <span class="text-muted">${partido.fecha}</span> • 
-                        <span class="text-light fw-bold">${partido.competicion.nombre}</span> 
+                        <span class="text-light fw-bold">${logoCompMovil}${partido.competicion.nombre}</span> 
                         <span class="text-muted">(${textoJornada})</span>
                     </div>
 
