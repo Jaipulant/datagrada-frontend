@@ -81,6 +81,30 @@
             pointer-events: none;
             z-index: 1;
         }
+        /* Efecto holográfico 3D */
+        .cromo-card {
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .cromo-holo {
+            position: absolute;
+            inset: 0;
+            border-radius: 18px;
+            background: radial-gradient(
+                circle at var(--mx, 50%) var(--my, 50%),
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(255, 211, 42, 0.14) 22%,
+                rgba(244, 63, 94, 0.12) 45%,
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .cromo-card:hover .cromo-holo {
+            opacity: 1;
+        }
         .cromo-content {
             position: relative;
             z-index: 2;
@@ -169,7 +193,7 @@
 
     <div id="estado-carga" class="text-center py-5 text-muted">
         <div class="spinner-border text-danger mb-3" role="status"></div>
-        <p>Calculando tus cromos y estadísticas...</p>
+        <p>Calculando tus estadísticas...</p>
     </div>
 
     <div id="estado-vacio" class="text-center py-5 d-none">
