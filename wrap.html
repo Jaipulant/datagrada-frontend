@@ -234,6 +234,11 @@
         // "Manchester City": "assets/cromos/city-2026.jpg",
     };
 
+    function obtenerLogoCompeticion(comp) {
+        if (!comp) return '';
+        return comp.urlLogo || '';
+    }
+
     let todosLosPartidos = [];
 
     function cerrarSesion() {
@@ -322,7 +327,11 @@
             if (p.competicion) {
                 const idC = p.competicion.idCompeticion;
                 if (!mapaCompeticiones.has(idC)) {
-                    mapaCompeticiones.set(idC, { nombre: p.competicion.nombre, count: 0 });
+                    mapaCompeticiones.set(idC, {
+                        nombre: p.competicion.nombre,
+                        logo: obtenerLogoCompeticion(p.competicion),
+                        count: 0
+                    });
                 }
                 mapaCompeticiones.get(idC).count++;
             }
@@ -428,9 +437,11 @@
         const primero = top[0];
         const cromo = `
             <div class="cromo-card h-100">
+                ${primero.logo ? `<img src="${primero.logo}" class="cromo-bg-img" alt="">` : ''}
                 <div class="cromo-shine"></div>
                 <div class="cromo-content">
                     <span class="cromo-badge">Top 1 · Competición más vista</span>
+                    ${primero.logo ? `<div class="mb-2"><img src="${primero.logo}" class="cromo-escudo" alt="${primero.nombre}"></div>` : ''}
                     <h3 class="fw-bold text-light mb-1">${primero.nombre}</h3>
                     <p class="text-warning fw-semibold mb-0">${primero.count} partidos</p>
                 </div>
@@ -438,11 +449,12 @@
         `;
         const lista = top.slice(1).map((c, i) => `
             <div class="top-item">
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 min-w-0">
                     <span class="top-rank">#${i + 2}</span>
-                    <span class="text-light">${c.nombre}</span>
+                    ${c.logo ? `<img src="${c.logo}" class="escudo-mini" alt="">` : ''}
+                    <span class="text-light text-truncate">${c.nombre}</span>
                 </div>
-                <span class="text-warning fw-semibold">${c.count}</span>
+                <span class="text-warning fw-semibold flex-shrink-0">${c.count}</span>
             </div>
         `).join('');
         return crearBloqueSeccion(cromo, 'Resto del Top 5 · Competiciones', lista);
