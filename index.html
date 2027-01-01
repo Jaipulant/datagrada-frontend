@@ -23,16 +23,16 @@
             <img src="logo.png" alt="DataGrada" style="height: 70px; width: auto; object-fit: contain;">
         </div>
         
-        <form id="loginForm">
+        <form id="loginForm" autocomplete="on">
             <div class="mb-3">
                 <label for="username" class="form-label">Usuario</label>
-                <input type="text" class="form-control bg-dark text-light border-secondary" id="username" required>
+                <input type="text" class="form-control bg-dark text-light border-secondary" id="username" name="username" autocomplete="username" required>
             </div>
             
             <div class="mb-3">
                 <label for="password" class="form-label">Contraseña</label>
                 <div class="input-group">
-                    <input type="password" class="form-control bg-dark text-light border-secondary border-end-0" id="password" required>
+                    <input type="password" class="form-control bg-dark text-light border-secondary border-end-0" id="password" name="password" autocomplete="current-password" required>
                     <button type="button" class="btn btn-outline-secondary border-start-0 bg-dark text-muted" id="btnTogglePassword" style="border-color: #6c757d !important;" onclick="togglePassword()">
                         👁️
                     </button>
@@ -65,14 +65,14 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <form id="registroForm">
+                    <form id="registroForm" autocomplete="on">
                         <div class="mb-3">
-                            <label class="form-label text-light">Nuevo Usuario</label>
-                            <input type="text" class="form-control bg-dark text-light border-secondary" id="reg-username" required>
+                            <label class="form-label text-light" for="reg-username">Nuevo Usuario</label>
+                            <input type="text" class="form-control bg-dark text-light border-secondary" id="reg-username" name="username" autocomplete="username" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-light">Contraseña</label>
-                            <input type="password" class="form-control bg-dark text-light border-secondary" id="reg-password" required>
+                            <label class="form-label text-light" for="reg-password">Contraseña</label>
+                            <input type="password" class="form-control bg-dark text-light border-secondary" id="reg-password" name="password" autocomplete="new-password" required>
                         </div>
                         <div id="mensajeRegistroError" class="alert alert-danger d-none" role="alert"></div>
                         <div id="mensajeRegistroExito" class="alert alert-success d-none" role="alert">¡Cuenta creada con éxito! Ya puedes iniciar sesión.</div>
